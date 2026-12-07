@@ -55,7 +55,7 @@ actions fall back to `localStorage`.
 - **Mendix Studio Pro 11.12** — download from the [Marketplace](https://marketplace.mendix.com/link/studiopro/).
 - **Node** — the version pinned in [`resources/nativeTemplate/.nvmrc`](resources/nativeTemplate/.nvmrc) (currently **Node 24**). Use `nvm`.
 - **Xcode** (iOS builds) and/or **Android Studio** (Android builds).
-- Native template **v19.1.2** / **React Native 0.84.1** with the New Architecture enabled (shipped with the template in this repo).
+- Native template **v19.1.9** / **React Native 0.84.1** with the New Architecture enabled (shipped with the template in this repo).
 
 ## Quick start (run locally in the browser)
 
@@ -65,7 +65,7 @@ actions fall back to `localStorage`.
    cd javascriptsource/keymanagement
    yarn install
    ```
-3. Open `KeyManagement.mpr` in **Studio Pro 11.12.6**.
+3. Open `KeyManagement.mpr` in **Studio Pro 11.12.9**.
 4. Click **Run → Run Locally**, then **View** to open the app in your browser.
 5. Log in with a demo user, e.g. `demo_user`
 
@@ -104,8 +104,8 @@ on an emulator or device.
 
 | Dependency | Version | Role |
 | --- | --- | --- |
-| `react-native-sensitive-info` | `6.1.4` | Keychain / Keystore secure storage (Nitro module) |
-| `react-native-nitro-modules` | `0.36.1` | Runtime required by sensitive-info 6.1.x |
+| `react-native-sensitive-info` | `6.1.5` | Keychain / Keystore secure storage (Nitro module). Do not move to 6.1.6 yet: see the changelog |
+| `react-native-nitro-modules` | `0.37.0` | Runtime required by sensitive-info 6.1.x, constrained by Mendix NanoflowCommons |
 | `react-native-argon2` | `4.0.0` | Argon2 seed → key derivation |
 | `json-query` | `^2.2.2` | Query language for `jsa_kcorm_query` |
 
@@ -128,6 +128,49 @@ handled deliberately:
 
 The argon2 derivation was verified byte-identical across the upgrade using the harness in
 [`resources/tools/migration/argon2/`](resources/tools/migration/argon2).
+
+---
+
+## Changelog
+
+### v1.3.0 — 2026-12-03
+
+**Dependency alignment with Mendix NanoflowCommons.** NanoflowCommons now pins
+`react-native-nitro-modules@0.37.0`, and Mendix only allows one version of a native dependency per
+project, so this module had to move to the same version.
+
+- `react-native-nitro-modules` `0.36.1` → `0.37.0`.
+- `react-native-sensitive-info` `6.1.4` → `6.1.5`.
+- Native template `v19.1.7` → `v19.1.9`.
+- No changes to the JavaScript actions: the sensitive-info public API is identical across 6.1.4–6.1.6.
+
+**Why not `react-native-sensitive-info@6.1.6`?** 6.1.6 was built against Nitro 0.37.2 and was the
+first choice, but its `android/build.gradle` hard-codes `androidx.core:core:1.19.1` (plus
+`androidx.fragment:fragment:1.9.1` and `androidx.biometric:biometric:1.4.0-alpha07`). That AAR's
+metadata demands compileSdk 37 and AGP 9.1.0, which the Mendix v19.1.9 template (compileSdk 36,
+AGP 8.12, Gradle 9.0) cannot provide, so the Android build fails. These versions cannot be
+overridden through `rootProject.ext`. 6.1.5's Android build file is identical to 6.1.4's.
+
+**Known caveat.** 6.1.5's native code was generated with Nitro 0.36.1 and runs on the 0.37.0
+runtime (one minor version apart, the same gap 6.1.4 had with 0.36.1). Verify iOS and Android
+builds and a keychain read/write on device before releasing. Revisit 6.1.6 once the Mendix native
+template supports compileSdk 37 / AGP 9.1; it adds durable Android writes, Keystore key-policy
+verification and in-place iOS keychain updates.
+
+### v1.2.0 — 2026-10-14
+
+- Native template `v19.1.7`.
+- `react-native-nitro-modules` pinned to `0.36.1` for compatibility with NanoflowCommons v7.4.0.
+
+### v1.1.0 — 2026-09-09
+
+- Migrated the keychain layer from `react-native-sensitive-info@6.0.0-alpha.9` (legacy bridge) to
+  `6.1.4` (Nitro), and upgraded `react-native-argon2`; argon2 output verified byte-identical.
+- Android legacy-storage migration bridge (`LegacyMigrationPackage`) and `kcorm` legacy read
+  actions, tested on a physical device. See [Data migration](#data-migration-upgrading-from-older-builds).
+- `jsa_getAllItems` now returns a flat array.
+- Namespace import for `react-native-sensitive-info` (web bundle stub compatibility).
+- Corrected operating-system mappings to support iPadOS.
 
 ---
 

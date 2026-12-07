@@ -17,15 +17,15 @@ react-native-argon2@4.0.0:
   resolved "https://registry.yarnpkg.com/react-native-argon2/-/react-native-argon2-4.0.0.tgz#9e5f8a9fc2d89fdb1b8a34183f6d36e8b46509a8"
   integrity sha512-K6qIg9nBCHtu9/t5BdaGtmqKvmYjUy4aDrG2CeI4WNEMeQPlj91uDb9KP6AnFiFX3W7Unqo4f3uEgKcDUpZxcg==
 
-react-native-nitro-modules@0.36.1:
-  version "0.36.1"
-  resolved "https://registry.yarnpkg.com/react-native-nitro-modules/-/react-native-nitro-modules-0.36.1.tgz#f697d96f772ce17930f15b81ad4b1e42550569ef"
-  integrity sha512-kBv/VvKqAmkXAvP1DxJMC9b/fRhh7JdSO4EUnPP46hJjrIFeFR8AwKm8mYaKZEuF014M/TVdv2vomVUW0umsQQ==
+react-native-nitro-modules@0.37.0:
+  version "0.37.0"
+  resolved "https://registry.yarnpkg.com/react-native-nitro-modules/-/react-native-nitro-modules-0.37.0.tgz#9ded1451fb517176bf388436c7c52dbed6b6e9b9"
+  integrity sha512-ULS2CBZcdwGw5d4Y35EV/tbCOsNsQOnQ9LC9CehMhDNm5c90lwF/LxRamzKuFpjI547G7teTQgD0peqYSGnP9g==
 
-react-native-sensitive-info@6.1.4:
-  version "6.1.4"
-  resolved "https://registry.yarnpkg.com/react-native-sensitive-info/-/react-native-sensitive-info-6.1.4.tgz#351e74f99be1645712fd6e237fc5a00168552821"
-  integrity sha512-/iv6eYPhYAGcOw5U7Ob62nBQVwpX5aUrgTa5Otx3JzsCdSpV2k0afwDuuOhulfJ4ocz8ZF0+aTNP8PnzxgnmuQ==
+react-native-sensitive-info@6.1.5:
+  version "6.1.5"
+  resolved "https://registry.yarnpkg.com/react-native-sensitive-info/-/react-native-sensitive-info-6.1.5.tgz#0e633bc346290b2655d77fec89d479838858a6e7"
+  integrity sha512-HDeoC8pRb/PnkSGOcq33kKh0TqGhUyYtCNvPdGEov1rdEwjwrC0gzjM3x4ViMd5vQx2jAI46nmIr02W+Is9YKA==
 
 text-encoding@^0.7.0:
   version "0.7.0"

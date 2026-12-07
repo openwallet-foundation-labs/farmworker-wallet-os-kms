@@ -185,6 +185,28 @@ const untranslate=(kwin,kwout)=>{
 	});
 	return(omap);
 };
+
+/**
+ * Sets a date attribute, but only when the value parses to a valid date.
+ *
+ * `new Date("")` or `new Date("not-a-date")` yields an Invalid Date, which is
+ * still truthy and still `instanceof Date`. The native client's debugger agent
+ * formats DateTime values with date-fns `format()` and has no `isValid()`
+ * guard, so a single Invalid Date on an object makes the whole debugger payload
+ * throw "RangeError: Invalid time value" and variable expansion in Studio Pro
+ * fails. Leaving the attribute empty is the lesser evil.
+ */
+function setDateIfValid(obj,attr,value){
+	if(value==null||value===""){
+		return;//no value: leave the attribute empty, rather than letting new Date(null) fall back to the epoch
+	}
+	const date=new Date(value);
+	if(isNaN(date.getTime())){
+		console.warn("Skipping invalid date for "+obj.getEntity()+"."+attr+": "+JSON.stringify(value));
+		return;
+	}
+	obj.set(attr,date);
+}
 // END EXTRA CODE
 
 /**
@@ -217,13 +239,13 @@ export async function jsa_json2mxobj(json, output) {
 						output.set(attr,json[attr_]);
 					}
 					else if(output.isDate(attr)){
-						output.set(attr,new Date(json[attr_]));
+						setDateIfValid(output,attr,json[attr_]);
 					}
 					else if(output.isEnum(attr)){
 						output.set(attr,json[attr_]);
 					}
 					else if(output.isLocalizedDate(attr)){
-						output.set(attr,new Date(json[attr_]));
+						setDateIfValid(output,attr,json[attr_]);
 					}
 					else if(output.isNumeric(attr)){
 						output.set(attr,new Big(json[attr_]));
